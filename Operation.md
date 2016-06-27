@@ -25,4 +25,12 @@ When the extension is enabled, the following scripts are loaded in the given ord
   - Creates a `url_map` to link the `tab.id`s to their `tab.url`s
   - Sets `activeTab` to the id of the currently active tab
   - When a tab is opened or re-activated, sends a `getFullText` request to the tab using `chrome.tabs.sendMessage()`, then forwards the response to `tellNotebook` in popup.js, to show the text in the Popup window.
+  - When a tab is closed, the notebook updates to show the currently active tab
+  - Ignore Chrome settings, the Popup window itself, debugger windows and new (empty) tabs
+
+# text_tracker.js
+  - Currently a stub, with no purpose
   
+# popup.js
+  - When the Popup window is opened, calls `registerPopup()` in the TabTracker instance so that the Popup is never tries to show its own contents
+  - Receives `tellNotebook` calls from the TabTracker instance, so that it refreshes to show data from the active tab
