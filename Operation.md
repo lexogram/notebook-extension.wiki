@@ -34,3 +34,7 @@ When the extension is enabled, the following scripts are loaded in the given ord
 # popup.js
   - When the Popup window is opened, calls `registerPopup()` in the TabTracker instance so that the Popup is never tries to show its own contents
   - Receives `tellNotebook` calls from the TabTracker instance, so that it refreshes to show data from the active tab
+
+# background.js
+  - Creates a `useExtension()` function that is called when the user clicks on the icon for the extension
+  - `useExtension()` creates instances of `TabTracker` and `Popup`, and call `initialize()` on them
